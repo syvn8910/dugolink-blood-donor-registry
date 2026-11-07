@@ -26,6 +26,11 @@ To develop a donor registry that finds eligible donors by blood type and tracks 
 **Main CRUD resources (minimum):** Donors, Donations, Blood requests  
 **Key feature beyond CRUD:** Next eligible donation date computed from the last donation, used when searching donors by blood type
 
+## Who can do what
+
+Donors register and see only their own donations and next eligible date. Only the blood program coordinator records
+donations, posts blood requests and searches donors. A donor cannot be recorded again before their next eligible date.
+
 ---
 
 ## Requirements for every IT304 system
