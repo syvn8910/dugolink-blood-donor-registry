@@ -4,7 +4,11 @@
 **Developer:** Via Mae Cabactulan (BSIT-3D)
 
 ### The problem in my own words
-In Sta. Lumina, when a patient needs blood, families post urgent requests on social media and wait for strangers to reply. The municipal blood program only keeps donor names on a spreadsheet that is rarely updated and does not show who can donate again. DugoLink will keep one registry of donors with their blood type, barangay and donation history, so the coordinator can quickly find donors who are eligible right now.
+In Sta. Lumina, when a patient needs blood,
+families post urgent requests on social media and wait for strangers to reply.
+The municipal blood program only keeps donor names on a spreadsheet that is rarely updated and does not show who can donate again.
+DugoLink will keep one registry of donors with their blood type, barangay and donation history,
+so the coordinator can quickly find donors who are eligible right now.
 
 ### Roles
 | Role | What they can do |
@@ -22,7 +26,10 @@ In Sta. Lumina, when a patient needs blood, families post urgent requests on soc
 | responses | id, request_id, donor_id |
 
 ### Key feature
-The system computes each donor's next eligible donation date from their last donation date, and uses it when searching donors by blood type. It also blocks recording a donation for a donor who is not yet eligible. This has to be checked in PHP because anyone could skip the React page and send a request straight to the API.
+The system computes each donor's next eligible donation date from their last donation date,
+and uses it when searching donors by blood type.
+It also blocks recording a donation for a donor who is not yet eligible.
+This has to be checked in PHP because anyone could skip the React page and send a request straight to the API.
 
 ### Rules (who can do what)
 - A donor can only see their own donations and next eligible date.
