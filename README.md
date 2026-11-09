@@ -22,7 +22,7 @@ In Sta. Lumina, when a patient needs blood, families post urgent requests on soc
 | responses | id, request_id, donor_id |
 
 ### Key feature
-1 to 2 sentences: what the system computes or blocks, and why it has to be checked in PHP, not only in React.
+The system computes each donor's next eligible donation date from their last donation date, and uses it when searching donors by blood type. It also blocks recording a donation for a donor who is not yet eligible. This has to be checked in PHP because anyone could skip the React page and send a request straight to the API.
 
 ### Rules (who can do what)
 - A donor can only see their own donations and next eligible date.
