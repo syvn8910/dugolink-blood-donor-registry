@@ -1,16 +1,357 @@
-:root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1d1b; background: #f6f5f1; }
-body { margin: 0; }
-.wrap { max-width: 640px; margin: 0 auto; padding: 40px 20px; }
-h1 { margin: 0 0 4px; letter-spacing: -.02em; }
-.muted { color: #6b6a65; }
-.staging { background: #fff4d6; color: #9a6700; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
-.row { display: flex; gap: 8px; margin: 16px 0; }
-.row input { flex: 1; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font: inherit; }
-button { padding: 9px 14px; border-radius: 8px; border: 1px solid #1f6f5c; background: #1f6f5c; color: #fff; font: inherit; cursor: pointer; }
-button.ghost { background: transparent; color: #1f6f5c; }
-button.danger { color: #b3261e; border-color: #b3261e; }
-.error { color: #b3261e; }
-.list { list-style: none; padding: 0; display: grid; gap: 8px; }
-.list li { background: #fff; border: 1px solid #e3e1da; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.list li .row { margin: 0; flex: 1; }
-.actions { display: flex; gap: 6px; }
+/* DugoLink look: crimson #8B0000 on off-white #FFFFEF */
+:root {
+  --crimson: #8b0000;
+  --crimson-dark: #6a0000;
+  --crimson-soft: #f6e3e0;
+  --cream: #ffffef;
+  --card: #ffffff;
+  --ink: #2b1a1a;
+  --muted: #6e5c5c;
+  --line: #e6dfc9;
+  --ok: #1f6b3a;
+  --ok-soft: #e3f3e8;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+}
+h1 {
+  font-size: 1.6rem;
+  color: var(--crimson);
+}
+h2 {
+  font-size: 1.2rem;
+}
+p {
+  margin: 0 0 0.75rem;
+}
+.muted {
+  color: var(--muted);
+}
+.center {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: var(--crimson);
+  color: var(--cream);
+}
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.75rem 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1;
+}
+.nav a {
+  color: var(--cream);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+.nav a:hover {
+  background: rgba(255, 255, 239, 0.15);
+}
+.nav a.active {
+  background: var(--cream);
+  color: var(--crimson);
+  font-weight: 600;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Page ---------- */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1.5rem 16px 3rem;
+}
+.page-head {
+  margin-bottom: 1.25rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.narrow {
+  max-width: 440px;
+  margin: 1.5rem auto;
+}
+
+/* ---------- Forms ---------- */
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+input,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cfc7ad;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+input:focus,
+select:focus {
+  outline: 2px solid var(--crimson);
+  outline-offset: 1px;
+  border-color: var(--crimson);
+}
+.field {
+  margin-bottom: 0.9rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  margin: 0;
+  padding-bottom: 0.55rem;
+}
+.check input {
+  width: auto;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--crimson);
+  background: var(--crimson);
+  color: var(--cream);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--crimson-dark);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--crimson);
+}
+.btn-outline:hover {
+  background: var(--crimson-soft);
+}
+.btn-small {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+}
+.topbar .btn {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--cream);
+}
+.topbar .btn:hover {
+  background: rgba(255, 255, 239, 0.15);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ---------- Messages ---------- */
+.alert {
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+.alert-error {
+  background: var(--crimson-soft);
+  border: 1px solid var(--crimson);
+  color: var(--crimson-dark);
+}
+.alert-ok {
+  background: var(--ok-soft);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+}
+.badge-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.badge-blood {
+  background: var(--crimson);
+  color: var(--cream);
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+td input,
+td select {
+  min-width: 110px;
+  padding: 0.35rem 0.5rem;
+}
+.empty {
+  padding: 1.25rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Eligibility banner ---------- */
+.banner {
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background: var(--crimson);
+  color: var(--cream);
+}
+.banner strong {
+  font-size: 1.2rem;
+}
+.banner.ok {
+  background: var(--ok);
+}
+
+/* ---------- Request cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.grid .card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.grid .card .btn {
+  margin-top: auto;
+}
+
+/* ---------- Demo accounts on the login page ---------- */
+.demo {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #cfc7ad;
+}
+.demo h3 {
+  font-size: 0.95rem;
+}
+.demo table {
+  font-size: 0.85rem;
+}
+.demo td,
+.demo th {
+  padding: 0.35rem 0.4rem;
+}
+.link {
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .who {
+    margin-left: auto;
+  }
+}
+
+/* Banner shown on the staging (dev branch) site */
+.staging {
+  background: var(--crimson-soft);
+  color: var(--crimson-dark);
+  border-bottom: 1px solid var(--crimson);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+}

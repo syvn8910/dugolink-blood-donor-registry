@@ -1,84 +1,51 @@
-import { useEffect, useState } from 'react'
-import { api } from './api.js'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth, homePath } from './auth.jsx'
+import Layout from './components/Layout.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
+import MyDonations from './pages/donor/MyDonations.jsx'
+import OpenRequests from './pages/donor/OpenRequests.jsx'
+import Donors from './pages/coordinator/Donors.jsx'
+import Donations from './pages/coordinator/Donations.jsx'
+import Requests from './pages/coordinator/Requests.jsx'
+import Responses from './pages/coordinator/Responses.jsx'
 
-// Example feature: Notes (Create, Read, Update, Delete).
-// Replace this with your own system, but keep the pattern:
-// React component -> api.js -> /api/<file>.php -> MySQL
+// Only lets the right role open a page. Everyone else is sent away.
+function RequireRole({ role, children }) {
+  const { user, loading } = useAuth()
+  if (loading) return <p className="center muted">Loading…</p>
+  if (!user) return <Navigate to="/login" replace />
+  if (user.role !== role) return <Navigate to={homePath(user)} replace />
+  return children
+}
 
-const isStaging = window.location.hostname.includes('-dev.')
+// The first page: go to the right home page, or to login.
+function Home() {
+  const { user, loading } = useAuth()
+  if (loading) return <p className="center muted">Loading…</p>
+  return <Navigate to={user ? homePath(user) : '/login'} replace />
+}
 
 export default function App() {
-  const [notes, setNotes] = useState([])
-  const [title, setTitle] = useState('')
-  const [editing, setEditing] = useState(null)   // { id, title }
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(true)
-
-  async function load() {
-    try {
-      setError('')
-      setNotes(await api.get('notes.php'))
-    } catch (e) {
-      setError(e.message)
-    } finally {
-      setLoading(false)
-    }
-  }
-  useEffect(() => { load() }, [])
-
-  async function add(e) {
-    e.preventDefault()
-    if (!title.trim()) return
-    try { await api.post('notes.php', { title }); setTitle(''); load() }
-    catch (e) { setError(e.message) }
-  }
-  async function save(e) {
-    e.preventDefault()
-    try { await api.put(`notes.php?id=${editing.id}`, { title: editing.title }); setEditing(null); load() }
-    catch (e) { setError(e.message) }
-  }
-  async function remove(id) {
-    if (!confirm('Delete this note?')) return
-    try { await api.del(`notes.php?id=${id}`); load() }
-    catch (e) { setError(e.message) }
-  }
-
   return (
-    <main className="wrap">
-      {isStaging && <div className="staging">STAGING: this is your dev branch, not the released version</div>}
-      <h1>IT304 Project Template</h1>
-      <p className="muted">React frontend → PHP API → MySQL. Replace this page with your own system.</p>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-      <form onSubmit={add} className="row">
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="New note…" maxLength={200} />
-        <button>Add</button>
-      </form>
+        {/* Donor pages */}
+        <Route path="/donor" element={<RequireRole role="donor"><MyDonations /></RequireRole>} />
+        <Route path="/donor/requests" element={<RequireRole role="donor"><OpenRequests /></RequireRole>} />
 
-      {error && <p className="error">⚠ {error}</p>}
-      {loading ? <p className="muted">Loading…</p> : (
-        <ul className="list">
-          {notes.map((n) => (
-            <li key={n.id}>
-              {editing?.id === n.id ? (
-                <form onSubmit={save} className="row">
-                  <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} autoFocus />
-                  <button>Save</button>
-                  <button type="button" className="ghost" onClick={() => setEditing(null)}>Cancel</button>
-                </form>
-              ) : (
-                <>
-                  <span>{n.title}</span>
-                  <span className="actions">
-                    <button className="ghost" onClick={() => setEditing({ id: n.id, title: n.title })}>Edit</button>
-                    <button className="ghost danger" onClick={() => remove(n.id)}>Delete</button>
-                  </span>
-                </>
-              )}
-            </li>
-          ))}
-          {notes.length === 0 && <li className="muted">No notes yet.</li>}
-        </ul>
-      )}
-    </main>
+        {/* Coordinator pages */}
+        <Route path="/coordinator/donors" element={<RequireRole role="coordinator"><Donors /></RequireRole>} />
+        <Route path="/coordinator/donations" element={<RequireRole role="coordinator"><Donations /></RequireRole>} />
+        <Route path="/coordinator/requests" element={<RequireRole role="coordinator"><Requests /></RequireRole>} />
+        <Route path="/coordinator/responses" element={<RequireRole role="coordinator"><Responses /></RequireRole>} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   )
 }

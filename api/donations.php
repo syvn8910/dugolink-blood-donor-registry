@@ -1,5 +1,6 @@
 <?php
 //  GET ?me=1              donor       view my own donations and next eligible date
+//  GET                    coordinator view all donations
 //  POST (JSON)            coordinator record a donation (rejected if donor not eligible yet)
 //  PUT ?id=1 (JSON)       coordinator edit a donation (same eligibility rule)
 //  DELETE ?id=1           coordinator delete a donation
@@ -8,12 +9,24 @@ require __DIR__ . '/bootstrap.php';
 $method = $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'GET') {
-    $user = requireRole('donor');
-    $donorId = myDonorId($user);
+    // Donor: only my own donations. The donor id comes from the session, not the URL.
+    if (isset($_GET['me'])) {
+        $user = requireRole('donor');
+        $donorId = myDonorId($user);
 
-    $st = db()->prepare('SELECT id, donation_date FROM donations WHERE donor_id = ? ORDER BY donation_date DESC');
-    $st->execute([$donorId]);
-    respond(200, ['donations' => $st->fetchAll(), 'next_eligible_date' => nextEligibleDate($donorId)]);
+        $st = db()->prepare('SELECT id, donation_date FROM donations WHERE donor_id = ? ORDER BY donation_date DESC');
+        $st->execute([$donorId]);
+        respond(200, ['donations' => $st->fetchAll(), 'next_eligible_date' => nextEligibleDate($donorId)]);
+    }
+
+    // Coordinator: every donation, so they can edit or delete one.
+    requireRole('coordinator');
+    $rows = db()->query('SELECT n.id, n.donor_id, u.full_name AS donor_name, d.blood_type, n.donation_date
+                         FROM donations n
+                         JOIN donors d ON d.id = n.donor_id
+                         JOIN users u ON u.id = d.user_id
+                         ORDER BY n.donation_date DESC, n.id DESC')->fetchAll();
+    respond(200, ['donations' => $rows]);
 }
 
 requireRole('coordinator');

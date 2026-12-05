@@ -11,7 +11,12 @@ async function request(path, options = {}) {
     ...options,
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`)
+  if (!res.ok) {
+    const error = new Error(data.error || `Request failed (${res.status})`)
+    error.status = res.status // e.g. 409 = already responded
+    error.data = data // e.g. data.next_eligible_date for the "not eligible yet" error
+    throw error
+  }
   return data
 }
 

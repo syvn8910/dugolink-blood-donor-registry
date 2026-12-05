@@ -42,8 +42,31 @@ CREATE TABLE responses (
   FOREIGN KEY (donor_id)   REFERENCES donors(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Sample data: one coordinator so I can log in (donors register themselves).
--- email: coordinator@dugolink.test   password: Coordinator123!
+-- Sample data (the login page shows these test accounts).
+-- Coordinator: coordinator@dugolink.test / Coordinator123!
+-- Donors:      donor1@dugolink.test, donor2@dugolink.test, donor3@dugolink.test / Donor123!
 INSERT INTO users (full_name, email, password_hash, role) VALUES
-('Blood Program Coordinator', 'coordinator@dugolink.test',
- '$2y$10$ZL0Ne9dnmFYr9njOwpmR2.PtnDGIeMj3Nuv28wL6XuYwkQ0vGfKGC', 'coordinator');
+('Blood Program Coordinator', 'coordinator@dugolink.test', '$2y$10$cttTsBNyYJwX5eWkthJy7OiJWXrygVnQQPUCcblKwkLHwn4Iw3R/G', 'coordinator'),
+('Maria Santos',  'donor1@dugolink.test', '$2y$10$A2AKxgjyhJnOk.Ub3Nn36.3T/6SfVM8ZmXnKgAWdYhP9EdNuN4B9S', 'donor'),
+('Juan Dela Cruz', 'donor2@dugolink.test', '$2y$10$A2AKxgjyhJnOk.Ub3Nn36.3T/6SfVM8ZmXnKgAWdYhP9EdNuN4B9S', 'donor'),
+('Ana Reyes',     'donor3@dugolink.test', '$2y$10$A2AKxgjyhJnOk.Ub3Nn36.3T/6SfVM8ZmXnKgAWdYhP9EdNuN4B9S', 'donor');
+
+INSERT INTO donors (user_id, blood_type, barangay, contact_number) VALUES
+(2, 'O+', 'Poblacion',  '09171110001'),
+(3, 'A+', 'San Isidro', '09171110002'),
+(4, 'O+', 'Mabini',     '09171110003');
+
+-- Maria donated recently (not eligible yet), Juan donated long ago (eligible), Ana never donated (eligible).
+INSERT INTO donations (donor_id, donation_date) VALUES
+(1, '2026-11-20'),
+(2, '2026-02-10'),
+(2, '2026-06-01');
+
+INSERT INTO blood_requests (patient_name, blood_type, barangay, status) VALUES
+('Pedro Mendoza', 'O+', 'Poblacion',  'open'),
+('Lita Ramos',    'A+', 'San Isidro', 'open'),
+('Carlo Bautista','B+', 'Mabini',     'closed');
+
+INSERT INTO responses (request_id, donor_id) VALUES
+(1, 1),
+(2, 2);
